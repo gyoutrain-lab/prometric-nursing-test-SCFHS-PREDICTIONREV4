@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SCFHS STR Practice Test 20 Qs</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+h1 { text-align: center; }
+#quiz-container { max-width: 900px; margin: auto; }
+.question { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+.options button { display: block; margin: 5px 0; padding: 8px 12px; border-radius: 5px; border: 1px solid #666; cursor: pointer; background-color: #f0f0f0; }
+.options button:hover { background-color: #e0e0e0; }
+button.correct { background-color: #4CAF50; color: white; }
+button.incorrect { background-color: #F44336; color: white; }
+#heatmap { display: flex; flex-wrap: wrap; margin-top: 20px; justify-content: center; }
+.heat { width: 35px; height: 35px; margin: 3px; background-color: #ddd; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; font-weight: bold; }
+.heat.correct { background-color: #4CAF50; color: white; }
+.heat.incorrect { background-color: #F44336; color: white; }
+#rationale { margin-top: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; display: none; }
+#submit-all { margin-top: 20px; padding: 10px 15px; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h1>SCFHS STR Practice Test (20 Questions Prototype)</h1>
+
+<div id="student-info">
+  <label for="studentName">Enter Name/ID:</label>
+  <input type="text" id="studentName" placeholder="Name or ID">
+</div>
+
+<div id="quiz-container"></div>
+
+<div id="heatmap"></div>
+
+<div id="rationale"></div>
+
+<button id="submit-all">Submit All & Get Go/Not Go</button>
+
+<script>
+// ================= QUESTIONS & RATIONALES =================
+const quizData = [
+  {q: "Q1. A 65-year-old patient has sudden shortness of breath and crackles. What is the priority action?",
+   options: ["Elevate head of bed", "Give pain meds", "Send for X-ray", "Encourage deep breathing"],
+   answer: 0,
+   rationale: "Patient shows pulmonary edema signs; elevate head improves oxygenation immediately."},
+
+  {q: "Q2. A post-op patient is hypotensive and tachycardic. What should the nurse do first?",
+   options: ["Place supine", "Give antibiotics", "Call dietician", "Measure temp"],
+   answer: 0,
+   rationale: "Supine position improves cerebral perfusion; post-op hypotension is priority."},
+
+  {q: "Q3. A patient with hypoglycemia shows neuro symptoms. Best immediate action?",
+   options: ["Give rapid-acting glucose", "Wait and recheck", "Give insulin", "Encourage walking"],
+   answer: 0,
+   rationale: "Neuro symptoms indicate emergency; rapid glucose is immediate treatment."},
+
+  {q: "Q4. A patient is unresponsive with no pulse. What is the priority?",
+   options: ["Start CPR", "Check history", "Give oral fluids", "Measure BP"],
+   answer: 0,
+   rationale: "ACLS guidelines: unresponsive with no pulse requires immediate CPR."},
+
+  {q: "Q5. A patient has dysphagia and NG feeding. What is most essential nursing action?",
+   options: ["Keep head elevated ≥30°", "Flush tube every 8 hr", "Check glucose only", "Document only"],
+   answer: 0,
+   rationale: "Elevated head prevents aspiration; priority for safe enteral feeding."},
+
+  {q: "Q6. A patient with chest pain has ST-elevation on ECG. Immediate nursing action?",
+   options: ["Call rapid response", "Give acetaminophen", "Check temp", "Encourage ambulation"],
+   answer: 0,
+   rationale: "STEMI is life-threatening; rapid response activation is priority."},
+
+  {q: "Q7. A 58-year-old ICU patient has low SpO2. Best next step?",
+   options: ["Administer O₂", "Check BP", "Give fluids", "Call family"],
+   answer: 0,
+   rationale: "Low SpO2 indicates hypoxia; oxygen administration is priority."},
+
+  {q: "Q8. A patient post-surgery has signs of infection at incision. First action?",
+   options: ["Notify physician", "Start exercise", "Encourage diet", "Document only"],
+   answer: 0,
+   rationale: "Infection risk; early physician notification is key for treatment."},
+
+  {q: "Q9. A patient is anxious before a procedure. Appropriate intervention?",
+   options: ["Explain procedure", "Give high-dose pain meds", "Ignore patient", "Delay procedure without reason"],
+   answer: 0,
+   rationale: "Education reduces anxiety and improves cooperation; best initial nursing action."},
+
+  {q: "Q10. A patient with chest tube complains of pain. Nursing priority?",
+   options: ["Assess pain & medicate", "Clamp tube", "Remove tube", "Give oral fluids"],
+   answer: 0,
+   rationale: "Assess and treat pain while maintaining chest tube integrity; patient safety first."},
+
+  {q: "Q11. Patient shows signs of hypovolemic shock. Initial nursing action?",
+   options: ["Start IV fluids", "Give antihypertensives", "Encourage walking", "Measure temp"],
+   answer: 0,
+   rationale: "Hypovolemic shock requires fluid resuscitation to restore perfusion."},
+
+  {q: "Q12. Patient post-MI has irregular pulse and dizziness. Nursing priority?",
+   options: ["Monitor telemetry & notify physician", "Give diuretics", "Check glucose", "Encourage ambulation"],
+   answer: 0,
+   rationale: "Irregular pulse with symptoms may indicate arrhythmia; continuous monitoring is critical."},
+
+  {q: "Q13. A patient has sudden severe headache and visual changes. First step?",
+   options: ["Assess BP & neuro status", "Administer acetaminophen", "Encourage rest", "Give fluids"],
+   answer: 0,
+   rationale: "Could indicate hypertensive crisis or stroke; rapid assessment is vital."},
+
+  {q: "Q14. Patient with COPD has increased wheezing and dyspnea. Priority action?",
+   options: ["Administer bronchodilator", "Encourage exercise", "Restrict fluids", "Call dietician"],
+   answer: 0,
+   rationale: "Acute exacerbation; bronchodilator provides immediate relief."},
+
+  {q: "Q15. Patient on anticoagulants has sudden bruising and nosebleed. Nursing action?",
+   options: ["Assess bleeding & notify physician", "Give vitamin K", "Encourage walking", "Check glucose"],
+   answer: 0,
+   rationale: "Signs of bleeding; prompt assessment and physician notification required."},
+
+  {q: "Q16. Patient shows signs of DKA (diabetic ketoacidosis). Priority?",
+   options: ["Administer IV insulin & fluids", "Give oral hypoglycemics", "Encourage diet", "Check BP"],
+   answer: 0,
+   rationale: "DKA is life-threatening; IV insulin & fluids restore metabolic balance."},
+
+  {q: "Q17. Post-op patient with sudden confusion & agitation. First nursing action?",
+   options: ["Assess vitals & oxygenation", "Give sedatives immediately", "Call dietician", "Check glucose later"],
+   answer: 0,
+   rationale: "Acute confusion may indicate hypoxia or infection; assessment is priority."},
+
+  {q: "Q18. Patient with chest pain and diaphoresis. Immediate step?",
+   options: ["Administer aspirin & notify physician", "Check glucose", "Encourage fluids", "Document only"],
+   answer: 0,
+   rationale: "Symptoms suggest acute coronary syndrome; aspirin & physician notification is priority."},
+
+  {q: "Q19. Patient with severe abdominal pain & rigid abdomen. Nursing action?",
+   options: ["Notify surgeon immediately", "Give antacids", "Encourage walking", "Check vitals later"],
+   answer: 0,
+   rationale: "Rigid abdomen indicates possible peritonitis; urgent surgeon notification required."},
+
+  {q: "Q20. Patient has post-op urinary retention. Best nursing intervention?",
+   options: ["Assess bladder & consider catheterization", "Give diuretics", "Encourage ambulation only", "Ignore symptoms"],
+   answer: 0,
+   rationale: "Retention can cause complications; assessment and possible catheterization is priority."}
+];
+
+// ================= RENDER QUIZ =================
+const quizContainer = document.getElementById("quiz-container");
+const heatmapContainer = document.getElementById("heatmap");
+const rationaleBox = document.getElementById("rationale");
+let studentName = '';
+let userAnswers = [];
+
+function shuffleArray(arr) {
+  for (let i = arr.length -1; i > 0; i--) {
+    const j = Math.floor(Math.random()* (i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+quizData.forEach((qData, index) => {
+  const shuffledOptions = shuffleArray([...qData.options]);
+  const correctOptionIndex = shuffledOptions.indexOf(qData.options[qData.answer]);
+
+  const qDiv = document.createElement("div");
+  qDiv.className = "question";
+  qDiv.innerHTML = `<strong>${qData.q}</strong><div class="options"></div>`;
+  
+  const optionsDiv = qDiv.querySelector(".options");
+  shuffledOptions.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.addEventListener("click", () => {
+      optionsDiv.querySelectorAll("button").forEach(b=>b.disabled=true);
+      if(i===correctOptionIndex) {
+        btn.classList.add("correct");
+        userAnswers[index] = true;
+      } else {
+        btn.classList.add("incorrect");
+        userAnswers[index] = false;
+      }
+      rationaleBox.style.display = "block";
+      rationaleBox.textContent = `Q${index+1} Rationale: ${qData.rationale}`;
+      const heatSquare = heatmapContainer.children[index];
+      heatSquare.className = i===correctOptionIndex ? "heat correct" : "heat incorrect";
+    });
+    optionsDiv.appendChild(btn);
+  });
+  quizContainer.appendChild(qDiv);
+
+  const heat = document.createElement("div");
+  heat.className = "heat";
+  heat.textContent = index+1;
+  heat.addEventListener("click", () => {
+    rationaleBox.style.display = "block";
+    rationaleBox.textContent = `Q${index+1} Rationale: ${qData.rationale}`;
+  });
+  heatmapContainer.appendChild(heat);
+});
+
+// ================= SUBMIT ALL =================
+document.getElementById("submit-all").addEventListener("click", () => {
+  studentName = document.getElementById("studentName").value || "Anonymous";
+  const correctCount = userAnswers.filter(v=>v).length;
+  const total = quizData.length;
+  const passPercent = 70;
+  const goStatus = correctCount/total*100 >= passPercent ? "GO" : "NOT GO";
+  alert(`Student: ${studentName}\nScore: ${correctCount}/${total}\nStatus: ${goStatus}`);
+});
+</script>
+</body>
+</html>
